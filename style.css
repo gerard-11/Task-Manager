@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.Container-Tasks-Manager{
+    width: 600px;
+    margin:150px auto;
+    border: 1px rgba(0, 0, 0, 0.89) solid;
+    justify-items: center;
+    height: auto;
+    padding: 20px;
+    border-radius: 10px;
+    color: #de0832;
+    font-size: 23px;
+    box-shadow: 10px 10px 20px #888888;
+ }
+h1{
+    padding: 5px;
+}
+
+.dark-theme{
+    background: rgba(0, 0, 0, 0.89);
+}
+#Task-input{
+    padding: 5px;
+    margin: 15px;
+
+    border-radius: 8px;
+
+}
+.delete-button, .edit-button{
+   cursor:pointer ;
+}
+#theme-toggle #Toggle-theme-btn{
+   margin-top: 15px;
+    background-color: lightblue;
+
+    border-radius: 5px;
+
+
+}
