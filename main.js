@@ -5,12 +5,8 @@ loadTask();
 
 taskForm.addEventListener('submit',(event)=>{
     event.preventDefault();
-
-
     const taskInput=document.getElementById('Task-input');
-
     const task= taskInput.value;
-    console.log(task)
 
     if (task){
         taskList.append(createTaskElement(task)) // devuelve lo que sea que valga task al final de resolver la funcion createTaskElement y esto lo devuelve como un elemento li porque eso indica la funcion
@@ -54,7 +50,8 @@ function deleteTask(taskItem){
 
 function editTask(taskItem){
     const newTask=prompt('Edita la tarea', taskItem.firstChild.textContent);
-    if(newTask!== null ){
+    if(newTask.trim() === '') return
+    if(newTask ){
         taskItem.firstChild.textContent=newTask;// firstchild hace referencia al primer nodo hijo del elemento li que en este caso es un texto y asi dejamos intactos los botones
        updateLocalStorage()
     }
@@ -75,8 +72,8 @@ function loadTask(){
 }
 
 function updateLocalStorage(){
-    const tasks= Array.from(taskList.querySelectorAll('li')).map(li=> li.firstChild.textContent);
- localStorage.setItem('tasks',JSON.stringify(tasks));
+    const tasks= Array.from(taskList.querySelectorAll('li')).map(li=> li.firstChild.textContent);//crea un array con los nodos de texto contenidos en cada li
+    localStorage.setItem('tasks',JSON.stringify(tasks));// los guarda en el localstorage
 }
 
 const themeToggle=document.getElementById('Toggle-theme-btn');
@@ -93,6 +90,8 @@ themeToggle.addEventListener('click',()=>{
 if(currentTheme === 'dark'){ // esto se usa para guardar la persistencia del tema al iniciar la app
     document.body.classList.add('dark-theme');
 }
-console.log(typeof taskList)
+
+const listadetaks=JSON.parse(localStorage.getItem('tasks') );
+console.log( listadetaks);
 
 
